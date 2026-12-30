@@ -1,6 +1,6 @@
 // Bij elke nieuwe versie ophogen, hier en in <meta name="versie"> in index.html.
 // De app op de telefoon ziet daaraan dat er een update is.
-const VERSIE = '3';
+const VERSIE = '4';
 const CACHE = 'pinguinren-v' + VERSIE;
 const BESTANDEN = ['manifest.webmanifest', 'fonts/fredoka.woff2',
   'icons/pinguin-180.png', 'icons/pinguin-192.png', 'icons/pinguin-512.png'];
