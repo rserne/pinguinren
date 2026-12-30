@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pinguïnren</title>
-<meta name="versie" content="4">
+<meta name="versie" content="5">
 <meta name="description" content="Een winters renspelletje. Spring over dennenbomen en wakken, glijd onder zwevende sneeuwballen door en pak cadeautjes.">
 <meta name="theme-color" content="#07142b">
 <link rel="manifest" href="manifest.webmanifest">
@@ -58,9 +58,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 <style>
 #pad{position:absolute;left:calc(16px + var(--l));right:calc(16px + var(--r));bottom:max(18px,calc(var(--b) + 6px));display:flex;justify-content:space-between;pointer-events:none}
-#pad button{pointer-events:auto;width:min(40vw,170px);height:clamp(48px,10vh,76px);border:0;font-weight:600;font-size:20px;line-height:1.1;color:#07142b;background:#cdeef5;border-radius:22px;box-shadow:0 5px 0 #7fc0cc}
-#pad #jmp{background:var(--red);color:#fff;box-shadow:0 5px 0 #a3202a}
-#pad button.on{transform:translateY(3px);filter:brightness(.9)}
+#pad button{pointer-events:auto;width:min(40vw,170px);height:clamp(48px,10vh,76px);border:0;font-weight:600;font-size:20px;line-height:1.1;color:#07142b;background:#cdeef5;border-radius:22px}
+#pad #jmp{background:var(--red);color:#fff}
+#pad button.on{filter:brightness(.85)}
 #pad .tip{outline:4px solid var(--gold);outline-offset:3px;animation:tip .5s infinite alternate}
 @keyframes tip{to{outline-offset:9px}}
 @media(prefers-reduced-motion:reduce){#pad .tip{animation:none}}
