@@ -3,7 +3,8 @@
 Een winters renspelletje voor één speler. Een pinguïn met kerstmuts rent over het ijs, en jij helpt hem zo ver mogelijk te komen.
 
 - Spring over dennenbomen, sneeuwpoppen en wakken
-- Duik glijdend onder sneeuwuilen door
+- Glijd onder ijspoorten door, die zijn te hoog om overheen te springen
+- Duik onder sneeuwuilen door
 - Elke meter levert 1 punt op en elk cadeautje 10
 - Het tempo loopt langzaam op en om de 250 meter is er vuurwerk
 - Installeerbaar als app en speelbaar zonder internet

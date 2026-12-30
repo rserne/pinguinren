@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pinguïnren</title>
-<meta name="versie" content="1">
-<meta name="description" content="Een winters renspelletje. Spring over dennenbomen en wakken, duik onder sneeuwuilen door en pak cadeautjes.">
+<meta name="versie" content="2">
+<meta name="description" content="Een winters renspelletje. Spring over dennenbomen en wakken, glijd onder ijspoorten door en pak cadeautjes.">
 <meta name="theme-color" content="#07142b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/pinguin-192.png">
@@ -54,13 +54,16 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(min-width:700px){#msg p{max-width:none}}
 @media(max-height:460px){#msg{top:calc(12px + var(--t));left:calc(190px + var(--l));right:calc(190px + var(--r))}#msg h1{font-size:36px}#msg p{margin-top:4px;font-size:17px;max-width:none}}
 </style>
-<div id="msg" role="status"><h1 id="h">Pinguïnren</h1><p id="p">Tik om te springen, houd Glijden vast om te duiken</p></div>
+<div id="msg" role="status"><h1 id="h">Pinguïnren</h1><p id="p">Tik om te springen. Houd Glijden vast bij een ijspoort.</p></div>
 
 <style>
 #pad{position:absolute;left:calc(16px + var(--l));right:calc(16px + var(--r));bottom:max(18px,calc(var(--b) + 6px));display:flex;justify-content:space-between;pointer-events:none}
 #pad button{pointer-events:auto;width:min(40vw,170px);height:clamp(48px,10vh,76px);border:0;font-weight:600;font-size:20px;line-height:1.1;color:#07142b;background:#cdeef5;border-radius:22px;box-shadow:0 5px 0 #7fc0cc}
 #pad #jmp{background:var(--red);color:#fff;box-shadow:0 5px 0 #a3202a}
 #pad button.on{transform:translateY(3px);filter:brightness(.9)}
+#pad .tip{outline:4px solid var(--gold);outline-offset:3px;animation:tip .5s infinite alternate}
+@keyframes tip{to{outline-offset:9px}}
+@media(prefers-reduced-motion:reduce){#pad .tip{animation:none}}
 #pad small{display:none;font-size:14px;font-weight:500}
 @media(hover:hover) and (pointer:fine){#pad small{display:block}}
 </style>
@@ -181,6 +184,21 @@ function owl(q,x,y,t){ // x,y is het midden
     at(q,.4,-1,0,()=>{shape(q,'M-3 0Q-1.6 -8 6.4 -10Q5.4 -3 3.6 .6Q0 1.4 -3 0Z',lin(q,0,0,4,-9,'#fff','#b7d0de'));q.strokeStyle='#7fa3b8';q.lineWidth=.35;q.beginPath();q.moveTo(1,-1);q.lineTo(4.4,-6.6);q.moveTo(2.6,-.6);q.lineTo(5,-4.4);q.stroke()},1,f);
   });
 }
+function icegate(q,x,y,w,h){ // linkeronderhoek, met een lage tunnel aan de onderkant
+  at(q,x,y,0,()=>{
+    oval(q,w/2,.4,w/2+3,1.5,'#a9cbdc');
+    q.fillStyle=lin(q,0,-17,0,0,'#0f4560','#1d6c88');q.beginPath();q.roundRect(2.5,-18,w-5,18.6,[0,0,2,2]);q.fill();
+    q.fillStyle='#2f8fac';q.fillRect(2.5,-1.4,w-5,2);
+    const m=new Path2D(`M0 -15L-1.6 ${-h*.45}L.6 ${-h*.8}L3 ${-h+3}L${w-4} ${-h+1}L${w-.4} ${-h*.72}L${w+1.4} ${-h*.38}L${w} -15Z`);
+    shape(q,m,lin(q,0,-h,w,-14,'#eafafc','#a5deea','#55adc6'));
+    q.save();q.clip(m);
+    for(const[d,c]of[[`M-3 -14L-3 ${-h}L${w*.2} ${-h}L${w*.32} ${-h*.62}L${w*.14} ${-h*.3}L${w*.24} -14Z`,'#2f87a24d'],[`M${w*.5} ${-h}L${w*.86} ${-h}L${w*.66} ${-h*.5}L${w*.8} -14L${w*.5} -14L${w*.42} ${-h*.44}Z`,'#ffffff66'],[`M${w*.86} ${-h}L${w+3} ${-h}L${w+3} -14L${w*.8} -14L${w*.66} ${-h*.5}Z`,'#ffffff30']])shape(q,new Path2D(d),c);
+    q.restore();
+    let p='M0 -16.5';const n=8;for(let i=0;i<n;i++){const a=w*i/n,b=w/n,l=[2.6,1.2,3.2,1.6,2.2,3,1.1,2.4][i];p+=`L${a} -15.2Q${a+b*.42} ${-15+l*.3} ${a+b*.5} ${-14.6+l}Q${a+b*.58} ${-15+l*.3} ${a+b} -15.2`}
+    shape(q,new Path2D(p+`L${w} -16.5Z`),lin(q,0,-16,0,-12,'#9adbe8','#e9fbfd'));
+    shape(q,new Path2D(`M.2 ${-h*.84}Q0 ${-h-1} ${w*.24} ${-h-1.6}Q${w*.55} ${-h-5} ${w*.82} ${-h-1.4}Q${w+1.6} ${-h} ${w} ${-h*.8}Q${w-1.6} ${-h*.75} ${w-3.4} ${-h*.86}Q${w*.8} ${-h*.92} ${w*.7} ${-h*.84}Q${w*.62} ${-h*.77} ${w*.52} ${-h*.87}Q${w*.4} ${-h*.94} ${w*.28} ${-h*.85}Q${w*.12} ${-h*.76} .2 ${-h*.84}Z`),lin(q,0,-h*.8,w*.6,-h-4,'#c6e0eb','#fff'));
+  });
+}
 const GIFT=[['#ee4148','#b3222f','#ffd166','#e0a42c'],['#f6fbff','#bfd8e4','#ee4148','#b3222f'],['#ff9a1f','#d0700f','#fff','#d5e7ef']];
 function present(q,x,y,t,c){ // x,y is het midden
   const[a,b,r,s]=c,gl=q.createRadialGradient(x,y,2,x,y,12);gl.addColorStop(0,'#ffe9ad66');gl.addColorStop(1,'#ffe9ad00');
@@ -282,10 +300,11 @@ const wake=()=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(ac.
 
 /* ---------- spel ---------- */
 const JUMP=-298,GRAV=905;
-let mode='klaar',things=[],parts=[],pg,dist=0,speed=88,gifts=0,next=0,mile=250,time=0,shake=0,over=0,best=load('pinguinren.record',0),want=0,duck=false,holdJ=false,scroll=0,pop=null;
+let mode='klaar',things=[],parts=[],pg,dist=0,speed=88,gifts=0,next=0,mile=250,time=0,shake=0,over=0,nr=0,geleerd=false,best=load('pinguinren.record',0),want=0,duck=false,holdJ=false,scroll=0,pop=null;
 const points=()=>Math.floor(dist/10)+gifts*10;
 const ground=(kind,x)=>{
   if(kind==='wak')return{kind,x,y:GY,w:Math.round(24+speed*.08),h:0};
+  if(kind==='poort')return{kind,x,y:GY,w:34,h:68};
   const A={w:15,h:18,t:18},B={w:21,h:29,t:26,star:1},C={w:17,h:21,t:21},s={klein:[A],groot:[B],paar:[C,A],pop:[{w:15,h:19}]}[kind];
   return{kind,x,y:GY,s,w:s.reduce((a,b)=>a+b.w-1,0),h:Math.max(...s.map(a=>a.h))};
 };
@@ -293,16 +312,16 @@ const gift=(x,up)=>({kind:'cadeau',x,y:GY-up,w:11,h:11,s:Math.random()*GIFT.leng
 function reset(){
   pg={y:GY,vy:0,air:false,slide:0,spin:0};parts=[];pop=null;
   dist=0;speed=88;gifts=0;mile=250;want=0;shake=0;
-  things=[gift(W*.62,46),gift(W+30,13),gift(W+48,13)];next=280;
+  nr=0;things=[gift(W*.62,46),gift(W+30,13),gift(W+48,13)];next=280;
 }
 function spawn(){
   const m=dist/10,pool=['klein','groot','klein','paar'];
-  if(m>80)pool.push('pop','pop');if(m>140)pool.push('wak','wak');if(m>220)pool.push('uil','uil','uil');
-  const kind=pick(pool),x=W+12;let o;
+  if(m>60)pool.push('poort','poort');if(m>80)pool.push('pop','pop');if(m>140)pool.push('wak','wak');if(m>220)pool.push('uil','uil','uil');
+  const kind=++nr===3?'poort':pick(pool),x=W+12;let o;
   if(kind==='uil')o={kind,x,y:GY-13,w:16,h:9,t:0};else o=ground(kind,x);
   things.push(o);
   const gap=speed*rnd(1.12,1.9)+o.w,q=Math.random();
-  if(q<.3)things.push(kind==='uil'?gift(x+4,12):gift(x+o.w/2-5,54));
+  if(q<.3)things.push(kind==='uil'?gift(x+4,12):kind==='poort'?gift(x+o.w/2-5,13):gift(x+o.w/2-5,54));
   else if(q<.6){const up=pick([13,13,44]),n=pick([1,2,3]),s=x+o.w+(gap-o.w)/2-n*8;for(let i=0;i<n;i++)things.push(gift(s+i*16,up))}
   next=gap;
 }
@@ -330,7 +349,7 @@ function die(why){
   pop={x:X+4,y:pg.y-24,vx:-22,vy:-190,a:0};pg.why=why;
   show(rec);
 }
-const TXT={wak:'Plons, een wak!',uil:'Geraakt door een uil',pop:'Botsing met een sneeuwpop',klein:'Recht in de dennenboom',groot:'Recht in de dennenboom',paar:'Recht in de dennenboom'};
+const TXT={poort:'Tegen de ijspoort, daar moet je glijdend onderdoor',wak:'Plons, een wak!',uil:'Geraakt door een uil',pop:'Botsing met een sneeuwpop',klein:'Recht in de dennenboom',groot:'Recht in de dennenboom',paar:'Recht in de dennenboom'};
 function show(rec){
   $('msg').hidden=mode==='speel';
   if(mode==='pauze'){$('h').textContent='Pauze';$('p').textContent='Tik om verder te rennen'}
@@ -350,14 +369,16 @@ function step(dt){
   if(mode==='speel'){
     speed=Math.min(180,W*.92,88+dist/10*.09);
     const dx=speed*dt;dist+=dx;scroll+=dx;next-=dx;if(next<=0)spawn();
-    want-=dt;pg.sq=Math.max(0,(pg.sq||0)-dt*1.4);
-    if(want>0&&!pg.air){pg.vy=JUMP;pg.air=true;pg.slide=0;want=0;tone(300,620,.14);burst(X+6,GY,5,['#fff'],30,60,.3);if(!holdJ)pg.cut=true}
+    want-=dt;
+    // onder de ijspoort blijf je liggen, ook als je te vroeg loslaat of springt
+    const onder=pg.slide>0&&!pg.air&&things.some(o=>o.kind==='poort'&&o.x<X+20&&o.x+o.w>X-2);pg.sq=Math.max(0,(pg.sq||0)-dt*1.4);
+    if(want>0&&!pg.air&&!onder){pg.vy=JUMP;pg.air=true;pg.slide=0;want=0;tone(300,620,.14);burst(X+6,GY,5,['#fff'],30,60,.3);if(!holdJ)pg.cut=true}
     if(pg.air){
       if((!holdJ||pg.cut)&&pg.vy<-190&&pg.vy>-240)pg.vy=-190;
       pg.vy+=(GRAV+(duck?1500:0))*dt;pg.y+=pg.vy*dt;
       if(pg.y>=GY){pg.y=GY;pg.air=false;pg.sq=.16;pg.cut=false;pg.vy=0;burst(X+7,GY,4,['#fff'],24,60,.3)}
     }
-    if(duck&&!pg.air)pg.slide=.3;else pg.slide-=dt;
+    if((duck||onder)&&!pg.air)pg.slide=Math.max(pg.slide,duck?.3:.05);else pg.slide-=dt;
     if(pg.slide>0&&!pg.air&&Math.random()<dt*30)parts.push({x:X,y:GY-1,vx:rnd(-60,-20),vy:rnd(-40,-10),g:120,t:.35,c:'#fff'});
     const sl=pg.slide>0&&!pg.air,bx=X+(sl?2:4),bw=sl?18:8,bt=pg.y-(sl?8:17),bb=pg.y-1;
     for(const o of things){
@@ -368,6 +389,7 @@ function step(dt){
         if(bx-3<r&&bx+bw+3>l&&bt-4<o.y&&bb+2>o.y-o.h){o.gone=true;gifts++;tone(880,880,.07);tone(1320,1320,.12,'square',.05,.07);burst(l+5,o.y-6,9,['#ffd166','#fff','#e5383b'],55,60,.45)}
         continue;
       }
+      if(o.kind==='poort'){if(bx<r-2&&bx+bw>l+2&&bt<GY-13){die('poort');break}if(r<X)geleerd=true;continue}
       const e=o.kind==='uil'?2:4,top=o.y-o.h+(o.kind==='uil'?1:5);
       if(bx<r-e&&bx+bw>l+e&&bt<o.y&&bb>top){die(o.kind);break}
     }
@@ -416,6 +438,7 @@ function draw(){
     if(o.kind==='wak')continue;
     if(o.kind==='cadeau'){present(g,o.x+5.5,o.y-5.5+(calm?0:Math.sin(o.t*4)*1.4),o.t,GIFT[o.s]);continue}
     if(o.kind==='uil'){shade(o.x+8,5);owl(g,o.x+8,o.y-4,o.t);continue}
+    if(o.kind==='poort'){icegate(g,o.x,GY+1.4,o.w,o.h);continue}
     let x=o.x;for(const s of o.s){shade(x+s.w/2,s.w*.5);if(o.kind==='pop')snowman(g,x+s.w/2,GY+1.4);else tree(g,x+s.w/2,GY+1.4,s.t,s.star);x+=s.w-1}
   }
   const y=pg.y,sl=pg.slide>0&&!pg.air,wet=mode==='af'&&pg.why==='wak';
@@ -435,8 +458,9 @@ function draw(){
   for(const s of snow){g.globalAlpha=.35+s.s*.5;g.beginPath();g.arc(s.x,s.y,s.s,0,TAU);g.fill()}
   g.globalAlpha=1;
 }
-let shown='';
+let shown='',tip=false;
 function hud(){
+  const n=mode==='speel'&&!geleerd&&things.some(o=>o.kind==='poort'&&o.x<W&&o.x+o.w>X);if(n!==tip){tip=n;$('sld').classList.toggle('tip',n)}
   const a=points()+(mode==='klaar'?'':' punten'),b=Math.floor(dist/10)+' m, '+gifts+(gifts===1?' cadeau':' cadeaus')+(best?', record '+best:'');
   const t=mode==='klaar'?'':a+'|'+b;
   if(t!==shown||mode==='klaar'){shown=t;$('score').textContent=mode==='klaar'?(best?'Record '+best:''):points();$('sub').textContent=mode==='klaar'?'':b}
